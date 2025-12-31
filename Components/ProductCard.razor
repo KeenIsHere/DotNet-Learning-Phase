@@ -1,0 +1,108 @@
+@* ==================================
+FILE NAME: ProductCard.razor
+PURPOSE: Reusable card component to display a single product
+USAGE: Called by Products.razor for each product in catalog
+================================== *@
+
+@using newProject2.Components.Models
+
+@* -------------------------------
+CARD LAYOUT STRUCTURE
+------------------------------- *@
+
+@* Bootstrap card with fixed width for uniform appearance *@
+<div class="card m-2 product-card-fixed">
+    
+    @* IMAGE CONTAINER *@
+    @* Fixed height container to keep all product images uniform *@
+    <div class="product-image-container">
+        <img src="@Product.ImageUrl" class="product-image" alt="@Product.Name" />
+    </div>
+
+    @* CARD CONTENT *@
+    @* Displays product details below the image *@
+    <div class="card-body">
+        @* Product name as card title *@
+        <h5 class="card-title">@Product.Name</h5>
+
+        @* Product price in dollars *@
+        <p class="card-text">
+            Price: <strong>$@Product.Price</strong>
+        </p>
+
+        @* Number of customer likes for this product *@
+        <p class="card-text">
+            ❤️ Likes: @Product.Likes
+        </p>
+    </div>
+</div>
+
+@* -------------------------------
+STYLING SECTION (CSS)
+------------------------------- *@
+
+@* Custom styles to make product cards attractive and uniform *@
+<style>
+    /* Main card container with fixed width */
+    /* Ensures all product cards have consistent dimensions */
+    .product-card-fixed {
+        width: 18rem !important;
+        height: 100%;
+    }
+
+    /* Image container with fixed height */
+    /* Prevents different image sizes from affecting card layout */
+    .product-image-container {
+        width: 100%;
+        height: 220px !important;
+        overflow: hidden;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    /* Product image styling */
+    /* object-fit: contain keeps entire image visible without cropping */
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain !important;
+        object-position: center;
+        padding: 10px;
+    }
+
+    /* Card content area styling */
+    .card-body {
+        padding: 1rem;
+    }
+
+    /* Product title styling */
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+    /* Text spacing */
+    .card-text {
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+@* -------------------------------
+COMPONENT CODE SECTION
+------------------------------- *@
+
+@code {
+    // -------------------------------
+    // COMPONENT PARAMETER
+    // -------------------------------
+    
+    // Receives a complete Product object from the parent component
+    // [Parameter] attribute allows the parent to pass data in
+    // The parent (Products.razor) passes: <ProductCard Product="product" />
+    [Parameter]
+    public Product Product { get; set; } = null!;
+}

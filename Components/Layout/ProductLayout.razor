@@ -1,0 +1,24 @@
+@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <!-- Custom Header for Product Pages -->
+        <div class="store-header">
+            <h1 class="store-title">My Store App</h1>
+            <p class="store-subtitle">Discover Amazing Products</p>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+
+        <!-- Footer -->
+        <footer class="store-footer">
+            <p class="footer-text">© 2025 My Store</p>
+        </footer>
+    </main>
+</div>

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/newProject2.props" />
+</Project>

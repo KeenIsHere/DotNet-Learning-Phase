@@ -1,0 +1,92 @@
+@*
+    ============================================
+    CALCULATOR COMPONENT - PHASE 2 (REFACTORED)
+    ============================================
+    
+    This is the UI portion of the Calculator component
+    Logic has been moved to Calculator.razor.cs (code-behind file)
+    Uses partial class concept (Week 8)
+    
+    Key Concepts Applied:
+    - @page directive: Routing (Week 9)
+    - @bind: Two-way data binding (Week 8)
+    - @onclick: Event handling (Week 8)
+    - Partial classes: Separating UI from logic (Week 8)
+*@
+
+@page "/calculator"
+
+<h2>Simple Calculator</h2>
+
+<!-- ============================================ -->
+<!-- INPUT FIELDS (Week 8: Two-Way Data Binding) -->
+<!-- ============================================ -->
+
+@*
+    @bind directive creates two-way data binding
+    When user types in input field:
+    1. Value is automatically stored in Number1 property
+    2. If Number1 changes in code, input field updates automatically
+    
+    type="number" ensures only numeric input is allowed
+    class="form-control" applies Bootstrap styling
+*@
+<div class="mb-3">
+    <label>Number 1</label>
+    <input type="number" class="form-control" @bind="Number1" />
+</div>
+
+@*
+    Second input field bound to Number2 property
+    Same two-way binding behavior as Number1
+*@
+<div class="mb-3">
+    <label>Number 2</label>
+    <input type="number" class="form-control" @bind="Number2" />
+</div>
+
+<!-- ============================================ -->
+<!-- OPERATION BUTTONS (Week 8: Event Handling) -->
+<!-- ============================================ -->
+
+@*
+    @onclick directive binds button click events to C# methods
+    When button is clicked:
+    1. Corresponding method in Calculator.razor.cs is called
+    2. Method performs calculation
+    3. Result property is updated
+    4. UI automatically refreshes to show new result
+    
+    Button classes (btn, btn-primary, etc.) are Bootstrap styles
+    me-2 adds margin-end spacing between buttons
+*@
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="Add">Add</button>
+    <button class="btn btn-secondary me-2" @onclick="Subtract">Subtract</button>
+    <button class="btn btn-success me-2" @onclick="Multiply">Multiply</button>
+    <button class="btn btn-danger" @onclick="Divide">Divide</button>
+</div>
+
+<!-- ============================================ -->
+<!-- RESULT DISPLAY (Week 8: Data Binding) -->
+<!-- ============================================ -->
+
+@*
+    @ symbol displays the value of Result property
+    This is one-way data binding (from code to UI)
+    Whenever Result property changes, this display updates automatically
+*@
+<h4>Result: @Result</h4>
+
+@*
+    NOTE: No @code block here!
+    All C# logic is in Calculator.razor.cs file
+    This demonstrates partial class refactoring (Week 8)
+    
+    Benefits of partial classes:
+    1. Separation of concerns (UI vs Logic)
+    2. Cleaner, more readable code
+    3. Easier to maintain
+    4. Follows professional coding standards
+*@
+

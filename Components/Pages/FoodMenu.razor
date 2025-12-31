@@ -1,0 +1,78 @@
+@* ==================================
+FILE NAME: FoodMenu.razor
+PURPOSE: Displays food menu items with sorting functionality
+TECHNOLOGY: Blazor component with LINQ sorting
+================================== *@
+
+@page "/foodmenu"
+@using newProject2.Components.Models
+
+<h3>🍕 Food Menu</h3>
+
+@* -------------------------------
+SORTING BUTTONS SECTION
+------------------------------- *@
+
+@* These buttons allow users to reorganize the menu
+   Sort by Name: Alphabetical order (A to Z)
+   Sort by Price: Lowest to highest price *@
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="SortByName">Sort by Name</button>
+    <button class="btn btn-secondary" @onclick="SortByPrice">Sort by Price</button>
+</div>
+
+@* -------------------------------
+FOOD ITEMS DISPLAY SECTION
+------------------------------- *@
+
+@* Displays all food items as cards in a flexible grid layout
+   Each item shows image, name, ingredients, and price *@
+<div class="d-flex flex-wrap">
+    @foreach (var item in Items)
+    {
+        @* Passes food details to the reusable ItemCard component *@
+        <ItemCard
+            Name="@item.Name"
+            Ingredients="@item.Ingredients"
+            Price="@item.Price"
+            ImageUrl="@item.ImageUrl" />
+    }
+</div>
+
+@* -------------------------------
+CODE SECTION: DATA AND LOGIC
+------------------------------- *@
+
+@code {
+    // -------------------------------
+    // FOOD ITEMS DATA
+    // -------------------------------
+    
+    // Stores the complete menu of food items available
+    // Each item contains name, ingredients, price, and image
+    private List<FoodItem> Items = new()
+    {
+        new FoodItem { Name = "Pizza", Ingredients = "Cheese, Tomato", Price = 12, ImageUrl = "/fooditem1.png" },
+        new FoodItem { Name = "Burger", Ingredients = "Bun, Patty, Lettuce", Price = 8, ImageUrl = "/fooditem2.png" },
+        new FoodItem { Name = "Pasta", Ingredients = "Cream, Garlic", Price = 10, ImageUrl = "/fooditem3.png" },
+        new FoodItem { Name = "Salad", Ingredients = "Vegetables", Price = 6, ImageUrl = "/fooditem4.png" }
+    };
+
+    // -------------------------------
+    // SORTING METHODS
+    // -------------------------------
+
+    // Sorts the food items alphabetically by name (A to Z)
+    // Uses LINQ OrderBy method to reorganize the list
+    private void SortByName()
+    {
+        Items = Items.OrderBy(i => i.Name).ToList();
+    }
+
+    // Sorts the food items by price from lowest to highest
+    // Helps customers find affordable options quickly
+    private void SortByPrice()
+    {
+        Items = Items.OrderBy(i => i.Price).ToList();
+    }
+}

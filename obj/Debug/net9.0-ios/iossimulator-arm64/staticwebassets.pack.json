@@ -1,0 +1,81 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/obj/Debug/net9.0-ios/iossimulator-arm64/scopedcss/bundle/newProject2.styles.css",
+      "PackagePath": "staticwebassets/newProject2.styles.css"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/css/app.css",
+      "PackagePath": "staticwebassets/css/app.css"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/css/bootstrap/bootstrap.min.css",
+      "PackagePath": "staticwebassets/css/bootstrap/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/css/bootstrap/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/css/bootstrap/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/fooditem1.png",
+      "PackagePath": "staticwebassets/fooditem1.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/fooditem2.png",
+      "PackagePath": "staticwebassets/fooditem2.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/fooditem3.png",
+      "PackagePath": "staticwebassets/fooditem3.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/fooditem4.png",
+      "PackagePath": "staticwebassets/fooditem4.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/productimg1.png",
+      "PackagePath": "staticwebassets/productimg1.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/productimg2.png",
+      "PackagePath": "staticwebassets/productimg2.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/productimg3.png",
+      "PackagePath": "staticwebassets/productimg3.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/productimg4.png",
+      "PackagePath": "staticwebassets/productimg4.png"
+    },
+    {
+      "Id": "/Users/krishnagupta/Desktop/3rd Year/1st Sem/ApplicationDevelopment/DotNet-App/maui/newProject2/wwwroot/productimg5.png",
+      "PackagePath": "staticwebassets/productimg5.png"
+    },
+    {
+      "Id": "obj/Debug/net9.0-ios/iossimulator-arm64/staticwebassets/msbuild.build.newProject2.props",
+      "PackagePath": "build\\newProject2.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-ios/iossimulator-arm64/staticwebassets/msbuild.buildMultiTargeting.newProject2.props",
+      "PackagePath": "buildMultiTargeting\\newProject2.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-ios/iossimulator-arm64/staticwebassets/msbuild.buildTransitive.newProject2.props",
+      "PackagePath": "buildTransitive\\newProject2.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-ios/iossimulator-arm64/staticwebassets/msbuild.newProject2.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-ios/iossimulator-arm64/staticwebassets/msbuild.newProject2.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

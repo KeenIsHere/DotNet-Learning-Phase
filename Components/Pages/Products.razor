@@ -1,0 +1,78 @@
+@* ==================================
+FILE NAME: Products.razor
+PURPOSE: Displays product catalog using custom layout
+LAYOUT: Uses ProductLayout with sidebar navigation
+================================== *@
+
+@page "/products"
+@layout ProductLayout
+@using newProject2.Components.Models
+
+<h2 class="mb-4">🛍️ Products</h2>
+
+@* -------------------------------
+PRODUCT GRID DISPLAY
+------------------------------- *@
+
+@* Flexible container that displays products as cards
+   flex-wrap allows cards to move to next line when space runs out *@
+<div class="d-flex flex-wrap">
+    @* Loop through each product in the list
+       For each product, create a ProductCard component *@
+    @foreach (var product in ProductList)
+    {
+        @* Pass entire product object to ProductCard component *@
+        <ProductCard Product="product" />
+    }
+</div>
+
+@* -------------------------------
+CODE SECTION: PRODUCT DATA
+------------------------------- *@
+
+@code {
+    // -------------------------------
+    // PRODUCT CATALOG DATA
+    // -------------------------------
+    
+    // Stores all products available in the store
+    // In a real application, this would come from a database
+    private List<Product> ProductList = new()
+    {
+        new Product
+        {
+            Name = "Laptop",
+            Price = 1200,
+            Likes = 45,
+            ImageUrl = "/productimg1.png"
+        },
+        new Product
+        {
+            Name = "Smartphone",
+            Price = 800,
+            Likes = 67,
+            ImageUrl = "/productimg2.png"
+        },
+        new Product
+        {
+            Name = "Headphones",
+            Price = 150,
+            Likes = 32,
+            ImageUrl = "/productimg3.png"
+        },
+        new Product
+        {
+            Name = "Smartwatch",
+            Price = 250,
+            Likes = 28,
+            ImageUrl = "/productimg4.png"
+        },
+        new Product
+        {
+            Name = "Tablet",
+            Price = 500,
+            Likes = 19,
+            ImageUrl = "/productimg5.png"
+        }
+    };
+}

@@ -1,0 +1,157 @@
+@* ==================================
+FILE NAME: Register.razor
+PURPOSE: Student registration form with validation
+FEATURE: Redirects to home page after successful registration
+================================== *@
+
+@page "/register"
+@using System.ComponentModel.DataAnnotations
+@inject NavigationManager navManager
+
+<h3>Student Registration Form</h3>
+
+@* -------------------------------
+REGISTRATION FORM SECTION
+------------------------------- *@
+
+@* EditForm provides built-in validation support
+   OnValidSubmit is called only when all validation rules pass *@
+<EditForm Model="@student" OnValidSubmit="HandleValidSubmit">
+
+    @* Enables Data Annotations validation from Student class *@
+    <DataAnnotationsValidator />
+
+    @* Displays all validation error messages in one place *@
+    <ValidationSummary />
+
+    @* Full Name input field with validation *@
+    <div class="form-group mb-3">
+        <label>Full Name:</label>
+        <InputText class="form-control" @bind-Value="student.FullName" />
+    </div>
+
+    @* Email input field with email format validation *@
+    <div class="form-group mb-3">
+        <label>Email:</label>
+        <InputText class="form-control" @bind-Value="student.Email" />
+    </div>
+
+    @* Age input field (numeric only) with range validation *@
+    <div class="form-group mb-3">
+        <label>Age:</label>
+        <InputNumber class="form-control" @bind-Value="student.Age" />
+    </div>
+
+    @* Birth date picker with calendar control *@
+    <div class="form-group mb-3">
+        <label>Birth Date:</label>
+        <InputDate class="form-control" @bind-Value="student.BirthDate" />
+    </div>
+
+    @* Dropdown select for course selection *@
+    <div class="form-group mb-3">
+        <label>Course:</label>
+        <InputSelect class="form-control" @bind-Value="student.Course">
+            <option value="">-- Select Course --</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Software Engineering">Software Engineering</option>
+        </InputSelect>
+    </div>
+
+    @* Checkbox for terms and conditions agreement *@
+    <div class="form-group mb-3">
+        <InputCheckbox @bind-Value="student.AgreeToTerms" />
+        <label class="ms-2">I agree to terms and conditions</label>
+    </div>
+
+    @* Submit button (only works if all validations pass) *@
+    <button type="submit" class="btn btn-primary">Register</button>
+</EditForm>
+
+@* -------------------------------
+SUCCESS MESSAGE SECTION
+------------------------------- *@
+
+@* Shows confirmation message after successful registration *@
+@if (isSubmitted)
+{
+    <div class="alert alert-success mt-3">
+        <h4>Registration Successful!</h4>
+        <p><strong>Name:</strong> @student.FullName</p>
+        <p><strong>Email:</strong> @student.Email</p>
+        <p><strong>Age:</strong> @student.Age</p>
+        <p><strong>Birth Date:</strong> @student.BirthDate.ToShortDateString()</p>
+        <p><strong>Course:</strong> @student.Course</p>
+        <p class="mt-3 text-muted">Redirecting to home page...</p>
+    </div>
+}
+
+@* -------------------------------
+CODE SECTION: FORM LOGIC
+------------------------------- *@
+
+@code {
+    // -------------------------------
+    // DATA PROPERTIES
+    // -------------------------------
+
+    // Holds all student information entered in the form
+    private Student student = new Student();
+
+    // Controls whether success message is displayed
+    private bool isSubmitted = false;
+
+    // -------------------------------
+    // EVENT HANDLER METHODS
+    // -------------------------------
+
+    // Called only when all form validation rules pass
+    // Navigates user to home page after successful registration
+    private void HandleValidSubmit()
+    {
+        // Show success message
+        isSubmitted = true;
+
+        // Use NavigationManager to redirect to home page programmatically
+        // This happens automatically after form submission
+        navManager.NavigateTo("/");
+    }
+
+    // -------------------------------
+    // STUDENT MODEL WITH VALIDATION
+    // -------------------------------
+
+    // Defines the structure and validation rules for student data
+    // Data Annotations provide automatic validation
+    public class Student
+    {
+        // Full name must be 3-50 characters long
+        [Required]
+        [StringLength(50, MinimumLength = 3)]
+        public string FullName { get; set; } = string.Empty;
+
+        // Must be a valid email format (contains @)
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        // Age must be between 16 and 100
+        [Required]
+        [Range(16, 100)]
+        public int Age { get; set; }
+
+        // Birth date is required
+        [Required]
+        public DateTime BirthDate { get; set; } = DateTime.Today;
+
+        // Course selection is required
+        [Required]
+        public string Course { get; set; } = string.Empty;
+
+        // Checkbox must be checked (agreed to terms)
+        [Range(typeof(bool), "true", "true",
+            ErrorMessage = "You must agree to terms")]
+        public bool AgreeToTerms { get; set; }
+    }
+}
